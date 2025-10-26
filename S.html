@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Song & Message for Taniska! 💖</title>
+    <style>
+        /* --- Styles for the Message Page --- */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #ff9a8d 0%, #ff6a88 50%, #ff8a6a 100%); 
+            color: white;
+            font-family: 'Georgia', serif; 
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box; 
+            overflow: hidden; 
+            position: relative; 
+        }
+        .message-container {
+            background-color: rgba(255, 255, 255, 0.9); 
+            border-radius: 15px;
+            padding: 30px 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            margin-bottom: 30px; 
+            color: #333; 
+            position: relative;
+            z-index: 10; 
+            animation: fadeIn 2s ease-out; 
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #e91e63; 
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        .apology {
+            font-style: italic;
+            color: #8B0000; 
+            font-weight: bold;
+            margin-top: 25px;
+        }
+        .signature {
+            margin-top: 30px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #e91e63;
+        }
+        
+        audio {
+            margin-top: 30px;
+            width: 80%;
+            max-width: 400px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border-radius: 50px;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            z-index: 10; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- BLINKING HEART ANIMATION STYLES --- */
+
+        @keyframes blink {
+            0% { opacity: 0.2; } 
+            50% { opacity: 1; }   
+            100% { opacity: 0.2; } 
+        }
+
+        .heart-animation-area-surprise {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1; 
+        }
+
+        .blinking-heart {
+            position: absolute;
+            color: #ffd700; 
+            font-size: 20px; 
+            animation: blink 2s ease-in-out infinite; 
+            text-shadow: 0 0 5px rgba(255, 255, 0, 0.5); 
+        }
+
+    </style>
+</head>
+<body>
+    
+    <div class="heart-animation-area-surprise"></div> 
+
+    <div class="message-container">
+        <h1>For My Dearest Taniska! ❤️</h1>
+        <p class="apology">
+            I am so incredibly **sorry** for this late birthday wish, my love. 
+            My heart wishes I could have been right on time to celebrate you.
+        </p>
+        <p>
+            You are a light in my life, a constant source of joy, laughter, and endless inspiration. 
+            Every moment with you is a cherished memory, and I'm so grateful for your beautiful presence in my world.
+        </p>
+        <p>
+            I hope your birthday was absolutely magical, filled with all the happiness and love you deserve. 
+            May this new year bring you everything you dream of and more.
+        </p>
+        <p class="signature">I love you more than words can say!</p>
+    </div>
+
+    <audio id="birthday-song" controls autoplay loop>
+        <source src="songt.mp3" type="audio/mpeg"> 
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Attempts to force play
+        document.getElementById('birthday-song').play().catch(error => {
+            console.log("Autoplay was blocked. User needs to interact.");
+        });
+
+        // --- JAVASCRIPT FOR BLINKING HEARTS ---
+        const surpriseHeartArea = document.querySelector('.heart-animation-area-surprise');
+        const numberOfBlinkingHearts = 60; 
+
+        function createBlinkingHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('blinking-heart');
+            heart.innerHTML = '❤️'; 
+            
+            // Randomize position, delay, and duration
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.animationDelay = Math.random() * 3 + 's'; 
+            heart.style.animationDuration = Math.random() * 2 + 1.5 + 's'; 
+            
+            surpriseHeartArea.appendChild(heart);
+        }
+
+        // Generate all the blinking hearts once on page load
+        for (let i = 0; i < numberOfBlinkingHearts; i++) {
+            createBlinkingHeart();
+        }
+    </script>
+</body>
+</html>
